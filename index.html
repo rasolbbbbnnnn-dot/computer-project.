@@ -1,0 +1,852 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع مادة الحاسوب - رسول عبد الحسين</title>
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #f1c40f;
+            --text-dark: #2c3e50;
+            --bg-light: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* --- شاشة التحميل --- */
+        #loader {
+            position: fixed; width: 100%; height: 100%; background: var(--primary);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999;
+        }
+        .loader-title { color: white; margin-bottom: 20px; font-size: 1.5rem; letter-spacing: 2px; }
+        .bar-container { width: 250px; height: 6px; background: #333; border-radius: 10px; overflow: hidden; }
+        .bar-fill { width: 0%; height: 100%; background: var(--accent); animation: loading 2s forwards; }
+        @keyframes loading { to { width: 100%; } }
+
+        /* --- نظام الصفحات والتحريك --- */
+        .page {
+            display: none;
+            min-height: 100vh;
+            animation: slideFade 0.7s ease-out;
+        }
+        .active { display: block; }
+
+        @keyframes slideFade {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- تصميم الغلاف --- */
+        #cover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center; justify-content: center;
+        }
+        .cover-card {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            width: 85%;
+            max-width: 600px;
+        }
+        .student-box {
+            background: white; color: var(--text-dark);
+            padding: 25px; border-radius: 15px; margin: 30px 0;
+            text-align: right; line-height: 2; border-right: 8px solid var(--accent);
+        }
+
+        /* --- المحتوى العلمي --- */
+        .content-wrapper {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        nav {
+            background: var(--primary);
+            padding: 12px; border-radius: 12px;
+            text-align: center; position: sticky; top: 10px; z-index: 100;
+            margin-bottom: 30px;
+        }
+        nav button {
+            background: none; border: none; color: white;
+            font-weight: bold; margin: 0 8px; cursor: pointer;
+            padding: 5px 10px; transition: 0.3s;
+        }
+        nav button:hover { color: var(--accent); }
+
+        h1 { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
+        p { font-size: 1.15rem; text-align: justify; line-height: 1.9; color: #444; }
+        .highlight { background: #fff9e6; padding: 20px; border-radius: 10px; border: 1px dashed var(--accent); margin: 20px 0; }
+
+        .btn-start {
+            background: var(--accent); color: var(--primary);
+            padding: 15px 50px; border-radius: 30px;
+            border: none; font-weight: bold; font-size: 1.2rem; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-title">جاري تحميل التطبيق...</div>
+        <div class="bar-container"><div class="bar-fill"></div></div>
+    </div>
+
+    <section id="cover" class="page active">
+        <div class="cover-card">
+            <h1 style="color:var(--accent); border:none; font-size: 2.5rem;">مادة الحاسوب</h1>
+            <h2 style="font-weight: normal;">تطور الحاسوب عبر التاريخ</h2>
+            <div class="student-box">
+                <p><b>الطالب:</b> رسول عبد الحسين حمود</p>
+                <p><b>المدرسة:</b> إعدادية شط العرب</p>
+                <p><b>الصف:</b> الخامس العلمي - ب</p>
+                <p><b>بإشراف:</b> أ. مهند / أ. سارة</p>
+            </div>
+            <button class="btn-start" onclick="goTo('p1')">ابدأ العرض ←</button>
+        </div>
+    </section>
+
+    <section id="p1" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('cover')">الرئيسية</button>
+                <button onclick="goTo('p1')" style="color:var(--accent)">1</button>
+                <button onclick="goTo('p2')">2</button>
+                <button onclick="goTo('p3')">3</button>
+                <button onclick="goTo('p4')">4</button>
+                <button onclick="goTo('p5')">5</button>
+            </nav>
+            <h1>المرحلة الميكانيكية والجذور الأولى</h1>
+            <p>بدأت رحلة الحساب مع ظهور **المعداد (Abacus)** قبل آلاف السنين، وهو أول أداة ساعدت البشر على تجاوز الحساب الذهني. تطور الفكر الميكانيكي في القرن السابع عشر عندما اخترع بليز باسكال آلة **الباسكالين**، التي كانت تعتمد على التروس المعدنية لإجراء العمليات الحسابية آلياً.</p>
+            
+            <p>يُعد العالم **تشارلز بابيج** الأب الروحي للحاسوب، حيث صمم في القرن التاسع عشر "المحرك التحليلي". وبالرغم من أنه كان ميكانيكياً ويعمل بالبخار، إلا أنه احتوى لأول مرة على مفاهيم الإدخال، المعالجة، والذاكرة، وهي الركائز الأساسية لكل حاسوب حديث.</p>
+        </div>
+    </section>
+
+    <section id="p2" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p1')">السابق</button>
+                <button onclick="goTo('p2')" style="color:var(--accent)">2</button>
+                <button onclick="goTo('p3')">التالي</button>
+            </nav>
+            <h1>عصر الأنابيب والترانزستور</h1>
+            <p>**الجيل الأول (1940-1956):** استخدم الأنابيب المفرغة، وكانت الحواسب ضخمة جداً وتستهلك طاقة هائلة وتصدر حرارة كبيرة. حاسوب ENIAC كان مثالاً حياً لهذا الجيل، حيث كان يشغل مساحة غرفة كبيرة.</p>
+            
+            <p>**الجيل الثاني (1956-1963):** حدث الانقلاب التكنولوجي باختراع **الترانزستور**. كان الترانزستور أصغر وأسرع وأقل استهلاكاً للطاقة، مما سمح بتصغير حجم الحواسيب وزيادة موثوقيتها، وظهور لغات برمجة متطورة مثل FORTRAN.</p>
+        </div>
+    </section>
+
+    <section id="p3" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p2')">السابق</button>
+                <button onclick="goTo('p3')" style="color:var(--accent)">3</button>
+                <button onclick="goTo('p4')">التالي</button>
+            </nav>
+            <h1>الدوائر المتكاملة والحاسوب الشخصي</h1>
+            <p>**الجيل الثالث:** شهد ابتكار الدوائر المتكاملة (IC)، حيث دُمجت آلاف الترانزستورات في شريحة صغيرة من السيليكون، مما جعل الحواسيب أسرع بكثير وأصغر حجماً.</p>
+            <div class="highlight">
+                **الجيل الرابع:** ظهر مع ابتكار "المعالج الدقيق" (Microprocessor)، الذي مكن من صناعة الحواسيب الشخصية (PC). انتقلت الحواسيب من المختبرات إلى المنازل والمكاتب، وظهرت واجهات المستخدم الرسومية (GUI).
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="p4" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p3')">السابق</button>
+                <button onclick="goTo('p4')" style="color:var(--accent)">4</button>
+                <button onclick="goTo('p5')">التالي</button>
+            </nav>
+            <h1>عصر الإنترنت والاتصال الشامل</h1>
+            <p>في التسعينيات، ربط الإنترنت الحواسيب ببعضها عبر شبكة عالمية، مما حول الحاسوب من آلة للحساب إلى وسيلة للتواصل والبحث. تطورت الحواسيب المحمولة والأجهزة الذكية، وأصبح الوصول للمعلومات فورياً من أي مكان في العالم عبر الحوسبة السحابية.</p>
+            [Image showing the evolution from desktop computers to connected smartphones and laptops]
+        </div>
+    </section>
+
+    <section id="p5" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p4')">السابق</button>
+                <button onclick="goTo('p5')" style="color:var(--accent)">5</button>
+                <button onclick="goTo('cover')">الرئيسية</button>
+            </nav>
+            <h1>الذكاء الاصطناعي والمستقبل</h1>
+            <p>نحن اليوم في **الجيل الخامس**، عصر الذكاء الاصطناعي (AI) وتعلم الآلة. أصبحت الحواسيب قادرة على الفهم والتحليل وتقديم الحلول الذكية. المستقبل يتجه نحو **الحوسبة الكمية** التي تعد بقفزة هائلة في سرعة معالجة البيانات المعقدة.</p>
+            <p>في الختام، إن قصة تطور الحاسوب هي رحلة عبقرية الإنسان، ونحن كجيل صاعد نسعى لترك بصمتنا في هذا العالم التقني.</p>
+        </div>
+    </section>
+
+    <script>
+        // إخفاء شاشة التحميل
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+            }, 2000);
+        });
+
+        // وظيفة الانتقال بين الصفحات
+        function goTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع مادة الحاسوب - رسول عبد الحسين</title>
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #f1c40f;
+            --text-dark: #2c3e50;
+            --bg-light: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* --- شاشة التحميل --- */
+        #loader {
+            position: fixed; width: 100%; height: 100%; background: var(--primary);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999;
+        }
+        .loader-title { color: white; margin-bottom: 20px; font-size: 1.5rem; letter-spacing: 2px; }
+        .bar-container { width: 250px; height: 6px; background: #333; border-radius: 10px; overflow: hidden; }
+        .bar-fill { width: 0%; height: 100%; background: var(--accent); animation: loading 2s forwards; }
+        @keyframes loading { to { width: 100%; } }
+
+        /* --- نظام الصفحات والتحريك --- */
+        .page {
+            display: none;
+            min-height: 100vh;
+            animation: slideFade 0.7s ease-out;
+        }
+        .active { display: block; }
+
+        @keyframes slideFade {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- تصميم الغلاف --- */
+        #cover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center; justify-content: center;
+        }
+        .cover-card {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            width: 85%;
+            max-width: 600px;
+        }
+        .student-box {
+            background: white; color: var(--text-dark);
+            padding: 25px; border-radius: 15px; margin: 30px 0;
+            text-align: right; line-height: 2; border-right: 8px solid var(--accent);
+        }
+
+        /* --- المحتوى العلمي --- */
+        .content-wrapper {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        nav {
+            background: var(--primary);
+            padding: 12px; border-radius: 12px;
+            text-align: center; position: sticky; top: 10px; z-index: 100;
+            margin-bottom: 30px;
+        }
+        nav button {
+            background: none; border: none; color: white;
+            font-weight: bold; margin: 0 8px; cursor: pointer;
+            padding: 5px 10px; transition: 0.3s;
+        }
+        nav button:hover { color: var(--accent); }
+
+        h1 { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
+        p { font-size: 1.15rem; text-align: justify; line-height: 1.9; color: #444; }
+        .highlight { background: #fff9e6; padding: 20px; border-radius: 10px; border: 1px dashed var(--accent); margin: 20px 0; }
+
+        .btn-start {
+            background: var(--accent); color: var(--primary);
+            padding: 15px 50px; border-radius: 30px;
+            border: none; font-weight: bold; font-size: 1.2rem; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-title">جاري تحميل التطبيق...</div>
+        <div class="bar-container"><div class="bar-fill"></div></div>
+    </div>
+
+    <section id="cover" class="page active">
+        <div class="cover-card">
+            <h1 style="color:var(--accent); border:none; font-size: 2.5rem;">مادة الحاسوب</h1>
+            <h2 style="font-weight: normal;">تطور الحاسوب عبر التاريخ</h2>
+            <div class="student-box">
+                <p><b>الطالب:</b> رسول عبد الحسين حمود</p>
+                <p><b>المدرسة:</b> إعدادية شط العرب</p>
+                <p><b>الصف:</b> الخامس العلمي - ب</p>
+                <p><b>بإشراف:</b> أ. مهند / أ. سارة</p>
+            </div>
+            <button class="btn-start" onclick="goTo('p1')">ابدأ العرض ←</button>
+        </div>
+    </section>
+
+    <section id="p1" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('cover')">الرئيسية</button>
+                <button onclick="goTo('p1')" style="color:var(--accent)">1</button>
+                <button onclick="goTo('p2')">2</button>
+                <button onclick="goTo('p3')">3</button>
+                <button onclick="goTo('p4')">4</button>
+                <button onclick="goTo('p5')">5</button>
+            </nav>
+            <h1>المرحلة الميكانيكية والجذور الأولى</h1>
+            <p>بدأت رحلة الحساب مع ظهور **المعداد (Abacus)** قبل آلاف السنين، وهو أول أداة ساعدت البشر على تجاوز الحساب الذهني. تطور الفكر الميكانيكي في القرن السابع عشر عندما اخترع بليز باسكال آلة **الباسكالين**، التي كانت تعتمد على التروس المعدنية لإجراء العمليات الحسابية آلياً.</p>
+            
+            <p>يُعد العالم **تشارلز بابيج** الأب الروحي للحاسوب، حيث صمم في القرن التاسع عشر "المحرك التحليلي". وبالرغم من أنه كان ميكانيكياً ويعمل بالبخار، إلا أنه احتوى لأول مرة على مفاهيم الإدخال، المعالجة، والذاكرة، وهي الركائز الأساسية لكل حاسوب حديث.</p>
+        </div>
+    </section>
+
+    <section id="p2" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p1')">السابق</button>
+                <button onclick="goTo('p2')" style="color:var(--accent)">2</button>
+                <button onclick="goTo('p3')">التالي</button>
+            </nav>
+            <h1>عصر الأنابيب والترانزستور</h1>
+            <p>**الجيل الأول (1940-1956):** استخدم الأنابيب المفرغة، وكانت الحواسب ضخمة جداً وتستهلك طاقة هائلة وتصدر حرارة كبيرة. حاسوب ENIAC كان مثالاً حياً لهذا الجيل، حيث كان يشغل مساحة غرفة كبيرة.</p>
+            
+            <p>**الجيل الثاني (1956-1963):** حدث الانقلاب التكنولوجي باختراع **الترانزستور**. كان الترانزستور أصغر وأسرع وأقل استهلاكاً للطاقة، مما سمح بتصغير حجم الحواسيب وزيادة موثوقيتها، وظهور لغات برمجة متطورة مثل FORTRAN.</p>
+        </div>
+    </section>
+
+    <section id="p3" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p2')">السابق</button>
+                <button onclick="goTo('p3')" style="color:var(--accent)">3</button>
+                <button onclick="goTo('p4')">التالي</button>
+            </nav>
+            <h1>الدوائر المتكاملة والحاسوب الشخصي</h1>
+            <p>**الجيل الثالث:** شهد ابتكار الدوائر المتكاملة (IC)، حيث دُمجت آلاف الترانزستورات في شريحة صغيرة من السيليكون، مما جعل الحواسيب أسرع بكثير وأصغر حجماً.</p>
+            <div class="highlight">
+                **الجيل الرابع:** ظهر مع ابتكار "المعالج الدقيق" (Microprocessor)، الذي مكن من صناعة الحواسيب الشخصية (PC). انتقلت الحواسيب من المختبرات إلى المنازل والمكاتب، وظهرت واجهات المستخدم الرسومية (GUI).
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="p4" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p3')">السابق</button>
+                <button onclick="goTo('p4')" style="color:var(--accent)">4</button>
+                <button onclick="goTo('p5')">التالي</button>
+            </nav>
+            <h1>عصر الإنترنت والاتصال الشامل</h1>
+            <p>في التسعينيات، ربط الإنترنت الحواسيب ببعضها عبر شبكة عالمية، مما حول الحاسوب من آلة للحساب إلى وسيلة للتواصل والبحث. تطورت الحواسيب المحمولة والأجهزة الذكية، وأصبح الوصول للمعلومات فورياً من أي مكان في العالم عبر الحوسبة السحابية.</p>
+            [Image showing the evolution from desktop computers to connected smartphones and laptops]
+        </div>
+    </section>
+
+    <section id="p5" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p4')">السابق</button>
+                <button onclick="goTo('p5')" style="color:var(--accent)">5</button>
+                <button onclick="goTo('cover')">الرئيسية</button>
+            </nav>
+            <h1>الذكاء الاصطناعي والمستقبل</h1>
+            <p>نحن اليوم في **الجيل الخامس**، عصر الذكاء الاصطناعي (AI) وتعلم الآلة. أصبحت الحواسيب قادرة على الفهم والتحليل وتقديم الحلول الذكية. المستقبل يتجه نحو **الحوسبة الكمية** التي تعد بقفزة هائلة في سرعة معالجة البيانات المعقدة.</p>
+            <p>في الختام، إن قصة تطور الحاسوب هي رحلة عبقرية الإنسان، ونحن كجيل صاعد نسعى لترك بصمتنا في هذا العالم التقني.</p>
+        </div>
+    </section>
+
+    <script>
+        // إخفاء شاشة التحميل
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+            }, 2000);
+        });
+
+        // وظيفة الانتقال بين الصفحات
+        function goTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع مادة الحاسوب - رسول عبد الحسين</title>
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #f1c40f;
+            --text-dark: #2c3e50;
+            --bg-light: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* --- شاشة التحميل --- */
+        #loader {
+            position: fixed; width: 100%; height: 100%; background: var(--primary);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999;
+        }
+        .loader-title { color: white; margin-bottom: 20px; font-size: 1.5rem; letter-spacing: 2px; }
+        .bar-container { width: 250px; height: 6px; background: #333; border-radius: 10px; overflow: hidden; }
+        .bar-fill { width: 0%; height: 100%; background: var(--accent); animation: loading 2s forwards; }
+        @keyframes loading { to { width: 100%; } }
+
+        /* --- نظام الصفحات والتحريك --- */
+        .page {
+            display: none;
+            min-height: 100vh;
+            animation: slideFade 0.7s ease-out;
+        }
+        .active { display: block; }
+
+        @keyframes slideFade {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- تصميم الغلاف --- */
+        #cover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center; justify-content: center;
+        }
+        .cover-card {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            width: 85%;
+            max-width: 600px;
+        }
+        .student-box {
+            background: white; color: var(--text-dark);
+            padding: 25px; border-radius: 15px; margin: 30px 0;
+            text-align: right; line-height: 2; border-right: 8px solid var(--accent);
+        }
+
+        /* --- المحتوى العلمي --- */
+        .content-wrapper {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        nav {
+            background: var(--primary);
+            padding: 12px; border-radius: 12px;
+            text-align: center; position: sticky; top: 10px; z-index: 100;
+            margin-bottom: 30px;
+        }
+        nav button {
+            background: none; border: none; color: white;
+            font-weight: bold; margin: 0 8px; cursor: pointer;
+            padding: 5px 10px; transition: 0.3s;
+        }
+        nav button:hover { color: var(--accent); }
+
+        h1 { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
+        p { font-size: 1.15rem; text-align: justify; line-height: 1.9; color: #444; }
+        .highlight { background: #fff9e6; padding: 20px; border-radius: 10px; border: 1px dashed var(--accent); margin: 20px 0; }
+
+        .btn-start {
+            background: var(--accent); color: var(--primary);
+            padding: 15px 50px; border-radius: 30px;
+            border: none; font-weight: bold; font-size: 1.2rem; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-title">جاري تحميل التطبيق...</div>
+        <div class="bar-container"><div class="bar-fill"></div></div>
+    </div>
+
+    <section id="cover" class="page active">
+        <div class="cover-card">
+            <h1 style="color:var(--accent); border:none; font-size: 2.5rem;">مادة الحاسوب</h1>
+            <h2 style="font-weight: normal;">تطور الحاسوب عبر التاريخ</h2>
+            <div class="student-box">
+                <p><b>الطالب:</b> رسول عبد الحسين حمود</p>
+                <p><b>المدرسة:</b> إعدادية شط العرب</p>
+                <p><b>الصف:</b> الخامس العلمي - ب</p>
+                <p><b>بإشراف:</b> أ. مهند / أ. سارة</p>
+            </div>
+            <button class="btn-start" onclick="goTo('p1')">ابدأ العرض ←</button>
+        </div>
+    </section>
+
+    <section id="p1" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('cover')">الرئيسية</button>
+                <button onclick="goTo('p1')" style="color:var(--accent)">1</button>
+                <button onclick="goTo('p2')">2</button>
+                <button onclick="goTo('p3')">3</button>
+                <button onclick="goTo('p4')">4</button>
+                <button onclick="goTo('p5')">5</button>
+            </nav>
+            <h1>المرحلة الميكانيكية والجذور الأولى</h1>
+            <p>بدأت رحلة الحساب مع ظهور **المعداد (Abacus)** قبل آلاف السنين، وهو أول أداة ساعدت البشر على تجاوز الحساب الذهني. تطور الفكر الميكانيكي في القرن السابع عشر عندما اخترع بليز باسكال آلة **الباسكالين**، التي كانت تعتمد على التروس المعدنية لإجراء العمليات الحسابية آلياً.</p>
+            
+            <p>يُعد العالم **تشارلز بابيج** الأب الروحي للحاسوب، حيث صمم في القرن التاسع عشر "المحرك التحليلي". وبالرغم من أنه كان ميكانيكياً ويعمل بالبخار، إلا أنه احتوى لأول مرة على مفاهيم الإدخال، المعالجة، والذاكرة، وهي الركائز الأساسية لكل حاسوب حديث.</p>
+        </div>
+    </section>
+
+    <section id="p2" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p1')">السابق</button>
+                <button onclick="goTo('p2')" style="color:var(--accent)">2</button>
+                <button onclick="goTo('p3')">التالي</button>
+            </nav>
+            <h1>عصر الأنابيب والترانزستور</h1>
+            <p>**الجيل الأول (1940-1956):** استخدم الأنابيب المفرغة، وكانت الحواسب ضخمة جداً وتستهلك طاقة هائلة وتصدر حرارة كبيرة. حاسوب ENIAC كان مثالاً حياً لهذا الجيل، حيث كان يشغل مساحة غرفة كبيرة.</p>
+            
+            <p>**الجيل الثاني (1956-1963):** حدث الانقلاب التكنولوجي باختراع **الترانزستور**. كان الترانزستور أصغر وأسرع وأقل استهلاكاً للطاقة، مما سمح بتصغير حجم الحواسيب وزيادة موثوقيتها، وظهور لغات برمجة متطورة مثل FORTRAN.</p>
+        </div>
+    </section>
+
+    <section id="p3" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p2')">السابق</button>
+                <button onclick="goTo('p3')" style="color:var(--accent)">3</button>
+                <button onclick="goTo('p4')">التالي</button>
+            </nav>
+            <h1>الدوائر المتكاملة والحاسوب الشخصي</h1>
+            <p>**الجيل الثالث:** شهد ابتكار الدوائر المتكاملة (IC)، حيث دُمجت آلاف الترانزستورات في شريحة صغيرة من السيليكون، مما جعل الحواسيب أسرع بكثير وأصغر حجماً.</p>
+            <div class="highlight">
+                **الجيل الرابع:** ظهر مع ابتكار "المعالج الدقيق" (Microprocessor)، الذي مكن من صناعة الحواسيب الشخصية (PC). انتقلت الحواسيب من المختبرات إلى المنازل والمكاتب، وظهرت واجهات المستخدم الرسومية (GUI).
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="p4" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p3')">السابق</button>
+                <button onclick="goTo('p4')" style="color:var(--accent)">4</button>
+                <button onclick="goTo('p5')">التالي</button>
+            </nav>
+            <h1>عصر الإنترنت والاتصال الشامل</h1>
+            <p>في التسعينيات، ربط الإنترنت الحواسيب ببعضها عبر شبكة عالمية، مما حول الحاسوب من آلة للحساب إلى وسيلة للتواصل والبحث. تطورت الحواسيب المحمولة والأجهزة الذكية، وأصبح الوصول للمعلومات فورياً من أي مكان في العالم عبر الحوسبة السحابية.</p>
+            [Image showing the evolution from desktop computers to connected smartphones and laptops]
+        </div>
+    </section>
+
+    <section id="p5" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p4')">السابق</button>
+                <button onclick="goTo('p5')" style="color:var(--accent)">5</button>
+                <button onclick="goTo('cover')">الرئيسية</button>
+            </nav>
+            <h1>الذكاء الاصطناعي والمستقبل</h1>
+            <p>نحن اليوم في **الجيل الخامس**، عصر الذكاء الاصطناعي (AI) وتعلم الآلة. أصبحت الحواسيب قادرة على الفهم والتحليل وتقديم الحلول الذكية. المستقبل يتجه نحو **الحوسبة الكمية** التي تعد بقفزة هائلة في سرعة معالجة البيانات المعقدة.</p>
+            <p>في الختام، إن قصة تطور الحاسوب هي رحلة عبقرية الإنسان، ونحن كجيل صاعد نسعى لترك بصمتنا في هذا العالم التقني.</p>
+        </div>
+    </section>
+
+    <script>
+        // إخفاء شاشة التحميل
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+            }, 2000);
+        });
+
+        // وظيفة الانتقال بين الصفحات
+        function goTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع مادة الحاسوب - رسول عبد الحسين</title>
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #f1c40f;
+            --text-dark: #2c3e50;
+            --bg-light: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* --- شاشة التحميل --- */
+        #loader {
+            position: fixed; width: 100%; height: 100%; background: var(--primary);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999;
+        }
+        .loader-title { color: white; margin-bottom: 20px; font-size: 1.5rem; letter-spacing: 2px; }
+        .bar-container { width: 250px; height: 6px; background: #333; border-radius: 10px; overflow: hidden; }
+        .bar-fill { width: 0%; height: 100%; background: var(--accent); animation: loading 2s forwards; }
+        @keyframes loading { to { width: 100%; } }
+
+        /* --- نظام الصفحات والتحريك --- */
+        .page {
+            display: none;
+            min-height: 100vh;
+            animation: slideFade 0.7s ease-out;
+        }
+        .active { display: block; }
+
+        @keyframes slideFade {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- تصميم الغلاف --- */
+        #cover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center; justify-content: center;
+        }
+        .cover-card {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            width: 85%;
+            max-width: 600px;
+        }
+        .student-box {
+            background: white; color: var(--text-dark);
+            padding: 25px; border-radius: 15px; margin: 30px 0;
+            text-align: right; line-height: 2; border-right: 8px solid var(--accent);
+        }
+
+        /* --- المحتوى العلمي --- */
+        .content-wrapper {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        nav {
+            background: var(--primary);
+            padding: 12px; border-radius: 12px;
+            text-align: center; position: sticky; top: 10px; z-index: 100;
+            margin-bottom: 30px;
+        }
+        nav button {
+            background: none; border: none; color: white;
+            font-weight: bold; margin: 0 8px; cursor: pointer;
+            padding: 5px 10px; transition: 0.3s;
+        }
+        nav button:hover { color: var(--accent); }
+
+        h1 { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
+        p { font-size: 1.15rem; text-align: justify; line-height: 1.9; color: #444; }
+        .highlight { background: #fff9e6; padding: 20px; border-radius: 10px; border: 1px dashed var(--accent); margin: 20px 0; }
+
+        .btn-start {
+            background: var(--accent); color: var(--primary);
+            padding: 15px 50px; border-radius: 30px;
+            border: none; font-weight: bold; font-size: 1.2rem; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-title">جاري تحميل التطبيق...</div>
+        <div class="bar-container"><div class="bar-fill"></div></div>
+    </div>
+
+    <section id="cover" class="page active">
+        <div class="cover-card">
+            <h1 style="color:var(--accent); border:none; font-size: 2.5rem;">مادة الحاسوب</h1>
+            <h2 style="font-weight: normal;">تطور الحاسوب عبر التاريخ</h2>
+            <div class="student-box">
+                <p><b>الطالب:</b> رسول عبد الحسين حمود</p>
+                <p><b>المدرسة:</b> إعدادية شط العرب</p>
+                <p><b>الصف:</b> الخامس العلمي - ب</p>
+                <p><b>بإشراف:</b> أ. مهند / أ. سارة</p>
+            </div>
+            <button class="btn-start" onclick="goTo('p1')">ابدأ العرض ←</button>
+        </div>
+    </section>
+
+    <section id="p1" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('cover')">الرئيسية</button>
+                <button onclick="goTo('p1')" style="color:var(--accent)">1</button>
+                <button onclick="goTo('p2')">2</button>
+                <button onclick="goTo('p3')">3</button>
+                <button onclick="goTo('p4')">4</button>
+                <button onclick="goTo('p5')">5</button>
+            </nav>
+            <h1>المرحلة الميكانيكية والجذور الأولى</h1>
+            <p>بدأت رحلة الحساب مع ظهور **المعداد (Abacus)** قبل آلاف السنين، وهو أول أداة ساعدت البشر على تجاوز الحساب الذهني. تطور الفكر الميكانيكي في القرن السابع عشر عندما اخترع بليز باسكال آلة **الباسكالين**، التي كانت تعتمد على التروس المعدنية لإجراء العمليات الحسابية آلياً.</p>
+            
+            <p>يُعد العالم **تشارلز بابيج** الأب الروحي للحاسوب، حيث صمم في القرن التاسع عشر "المحرك التحليلي". وبالرغم من أنه كان ميكانيكياً ويعمل بالبخار، إلا أنه احتوى لأول مرة على مفاهيم الإدخال، المعالجة، والذاكرة، وهي الركائز الأساسية لكل حاسوب حديث.</p>
+        </div>
+    </section>
+
+    <section id="p2" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p1')">السابق</button>
+                <button onclick="goTo('p2')" style="color:var(--accent)">2</button>
+                <button onclick="goTo('p3')">التالي</button>
+            </nav>
+            <h1>عصر الأنابيب والترانزستور</h1>
+            <p>**الجيل الأول (1940-1956):** استخدم الأنابيب المفرغة، وكانت الحواسب ضخمة جداً وتستهلك طاقة هائلة وتصدر حرارة كبيرة. حاسوب ENIAC كان مثالاً حياً لهذا الجيل، حيث كان يشغل مساحة غرفة كبيرة.</p>
+            
+            <p>**الجيل الثاني (1956-1963):** حدث الانقلاب التكنولوجي باختراع **الترانزستور**. كان الترانزستور أصغر وأسرع وأقل استهلاكاً للطاقة، مما سمح بتصغير حجم الحواسيب وزيادة موثوقيتها، وظهور لغات برمجة متطورة مثل FORTRAN.</p>
+        </div>
+    </section>
+
+    <section id="p3" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p2')">السابق</button>
+                <button onclick="goTo('p3')" style="color:var(--accent)">3</button>
+                <button onclick="goTo('p4')">التالي</button>
+            </nav>
+            <h1>الدوائر المتكاملة والحاسوب الشخصي</h1>
+            <p>**الجيل الثالث:** شهد ابتكار الدوائر المتكاملة (IC)، حيث دُمجت آلاف الترانزستورات في شريحة صغيرة من السيليكون، مما جعل الحواسيب أسرع بكثير وأصغر حجماً.</p>
+            <div class="highlight">
+                **الجيل الرابع:** ظهر مع ابتكار "المعالج الدقيق" (Microprocessor)، الذي مكن من صناعة الحواسيب الشخصية (PC). انتقلت الحواسيب من المختبرات إلى المنازل والمكاتب، وظهرت واجهات المستخدم الرسومية (GUI).
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="p4" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p3')">السابق</button>
+                <button onclick="goTo('p4')" style="color:var(--accent)">4</button>
+                <button onclick="goTo('p5')">التالي</button>
+            </nav>
+            <h1>عصر الإنترنت والاتصال الشامل</h1>
+            <p>في التسعينيات، ربط الإنترنت الحواسيب ببعضها عبر شبكة عالمية، مما حول الحاسوب من آلة للحساب إلى وسيلة للتواصل والبحث. تطورت الحواسيب المحمولة والأجهزة الذكية، وأصبح الوصول للمعلومات فورياً من أي مكان في العالم عبر الحوسبة السحابية.</p>
+            [Image showing the evolution from desktop computers to connected smartphones and laptops]
+        </div>
+    </section>
+
+    <section id="p5" class="page">
+        <div class="content-wrapper">
+            <nav>
+                <button onclick="goTo('p4')">السابق</button>
+                <button onclick="goTo('p5')" style="color:var(--accent)">5</button>
+                <button onclick="goTo('cover')">الرئيسية</button>
+            </nav>
+            <h1>الذكاء الاصطناعي والمستقبل</h1>
+            <p>نحن اليوم في **الجيل الخامس**، عصر الذكاء الاصطناعي (AI) وتعلم الآلة. أصبحت الحواسيب قادرة على الفهم والتحليل وتقديم الحلول الذكية. المستقبل يتجه نحو **الحوسبة الكمية** التي تعد بقفزة هائلة في سرعة معالجة البيانات المعقدة.</p>
+            <p>في الختام، إن قصة تطور الحاسوب هي رحلة عبقرية الإنسان، ونحن كجيل صاعد نسعى لترك بصمتنا في هذا العالم التقني.</p>
+        </div>
+    </section>
+
+    <script>
+        // إخفاء شاشة التحميل
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+            }, 2000);
+        });
+
+        // وظيفة الانتقال بين الصفحات
+        function goTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
